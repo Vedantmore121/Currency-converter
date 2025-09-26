@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Currency Converter</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      
+      background: linear-gradient(135deg, #667eea, #764ba2, #f7971e, #ffd200);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      color: #1e293b;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      padding: 2rem;
+      max-width: 450px;
+      margin: 2rem auto;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, #ff6a00, #ee0979);
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 9999px;
+      font-weight: bold;
+      font-size: 1rem;
+      box-shadow: 0 6px 15px rgba(238, 9, 121, 0.5);
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(238, 9, 121, 0.7);
+    }
+
+    .radio-group input[type="radio"] {
+      display: none;
+    }
+
+    .radio-group label {
+      background: #f1f5f9;
+      padding: 0.6rem 1.2rem;
+      margin: 0.3rem 0;
+      display: inline-block;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .radio-group input[type="radio"]:checked + label {
+      background: linear-gradient(90deg, #36d1dc, #5b86e5);
+      color: white;
+      box-shadow: 0 4px 12px rgba(91, 134, 229, 0.6);
+    }
+
+    .radio-group label:hover {
+      background: #e2e8f0;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+  <div class="card">
+    <h1 class="text-3xl font-bold text-center mb-4 text-gray-800">💱 Currency Converter</h1>
+    <p class="text-center text-gray-500 mb-6">Convert SGD, MYR, and THB to INR instantly.</p>
+
+    <label for="amount" class="block text-gray-700 font-semibold mb-2">Enter Amount</label>
+    <input type="number" id="amount" placeholder="Enter amount..."
+      class="w-full px-4 py-3 mb-5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400">
+
+    <p class="block text-gray-700 font-semibold mb-2">Choose Currency</p>
+    <div class="radio-group">
+      <input type="radio" id="sgd" name="cur" value="SGD" checked>
+      <label for="sgd">SGD</label><br>
+      <input type="radio" id="myr" name="cur" value="MYR">
+      <label for="myr">MYR</label><br>
+      <input type="radio" id="thb" name="cur" value="THB">
+      <label for="thb">THB</label>
+    </div>
+
+    <div class="flex justify-center mt-6">
+      <button id="convert" class="btn">Convert to INR</button>
+</div>
+
+    <p id="result" class="text-2xl font-bold text-green-600 text-center mt-6"></p>
+    <p id="error" class="text-red-500 text-center mt-3 font-semibold"></p>
+  </div>
+
+  <script>
+    const rates = { SGD:61.5, MYR:17.8, THB:2.3 };
+
+    document.getElementById('convert').onclick = () => {
+      const amt = parseFloat(document.getElementById('amount').value);
+      const cur = document.querySelector('input[name="cur"]:checked').value;
+      const res = document.getElementById('result');
+      const err = document.getElementById('error');
+
+      res.textContent = "";
+      err.textContent = "";
+
+      if (isNaN(amt) || amt <= 0) {
+        err.textContent = "⚠️ Enter a valid amount";
+        return;
+      }
+
+      res.textContent = `${amt} ${cur} = ${(amt * rates[cur]).toFixed(2)} INR`;
+    };
+  </script>
+
+</body>
+</html>
